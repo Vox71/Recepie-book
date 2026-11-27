@@ -13,6 +13,7 @@ export interface PageFrameProps {
 /**
  * Common frame of every page: header, the page itself and the footer.
  * The variant picks the header/footer of the login screen or of the app.
+ * The page inside <main> stretches, so the footer stays at the bottom.
  */
 export default function PageFrame({ variant }: PageFrameProps) {
   return (
