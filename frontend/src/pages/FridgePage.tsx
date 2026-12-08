@@ -53,7 +53,7 @@ export default function FridgePage() {
         if (signal?.aborted) {
           return;
         }
-        if (cause instanceof ApiError && cause.status === 401) {
+        if (cause instanceof ApiError && cause.isUnauthorized()) {
           logout();
           return;
         }
@@ -117,7 +117,7 @@ export default function FridgePage() {
       await deleteFridgeItem(token, item.id);
       setItems((current) => current.filter((row) => row.id !== item.id));
     } catch (cause) {
-      if (cause instanceof ApiError && cause.status === 401) {
+      if (cause instanceof ApiError && cause.isUnauthorized()) {
         logout();
         return;
       }
@@ -137,7 +137,7 @@ export default function FridgePage() {
       await deleteExpiredFridgeItems(token);
       await load();
     } catch (cause) {
-      if (cause instanceof ApiError && cause.status === 401) {
+      if (cause instanceof ApiError && cause.isUnauthorized()) {
         logout();
         return;
       }

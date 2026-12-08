@@ -4,17 +4,19 @@ import SiteFooter from './SiteFooter';
 import SiteHeader from './SiteHeader';
 import styles from './Layout.module.css';
 
-export type PageVariant = 'auth' | 'app';
+import type { LayoutVariantProps } from './LayoutTypes';
 
-export interface PageFrameProps {
-  variant: PageVariant;
-}
+export type {
+  LayoutVariant as PageVariant,
+  LayoutVariantProps as PageFrameProps,
+} from './LayoutTypes';
 
 /**
  * Common frame of every page: header, the page itself and the footer.
  * The variant picks the header/footer of the login screen or of the app.
+ * The page inside <main> stretches, so the footer stays at the bottom.
  */
-export default function PageFrame({ variant }: PageFrameProps) {
+export default function PageFrame({ variant }: LayoutVariantProps) {
   return (
     <div className={styles.page}>
       <SiteHeader variant={variant} />

@@ -10,12 +10,20 @@ export const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000')
 export const DEFAULT_TIMEOUT_MS = 15_000;
 
 export class ApiError extends Error {
-  readonly status: number;
+  readonly #status: number;
 
   constructor(status: number, message: string) {
     super(message);
     this.name = 'ApiError';
-    this.status = status;
+    this.#status = status;
+  }
+
+  get status(): number {
+    return this.#status;
+  }
+
+  isUnauthorized(): boolean {
+    return this.status === 401;
   }
 }
 

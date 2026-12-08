@@ -1,16 +1,14 @@
 import styles from './SiteFooter.module.css';
 
-export type FooterVariant = 'auth' | 'app';
+import type { LayoutVariantProps } from './LayoutTypes';
 
-interface SiteFooterProps {
-  variant: FooterVariant;
-}
+export type { LayoutVariant as FooterVariant } from './LayoutTypes';
 
 /**
  * Footer of the mockups. The login screen has the copyright on the left and the phrase on
  * the right; the app screens put the wordmark in the middle of a three-column row.
  */
-export default function SiteFooter({ variant }: SiteFooterProps) {
+export default function SiteFooter({ variant }: LayoutVariantProps) {
   return (
     <footer className={styles.footer} data-variant={variant}>
       {variant === 'auth' ? (
