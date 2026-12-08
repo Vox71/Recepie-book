@@ -6,20 +6,18 @@ import { useAuth } from '../../auth/AuthContext';
 import Logo from '../brand/Logo';
 import styles from './SiteHeader.module.css';
 
-export type HeaderVariant = 'auth' | 'app';
+import type { LayoutVariantProps } from './LayoutTypes';
 
 const LATER = 'Раздел появится позже';
 
-interface SiteHeaderProps {
-  variant: HeaderVariant;
-}
+export type { LayoutVariant as HeaderVariant } from './LayoutTypes';
 
 /**
  * Header of both frames. The fridge link is real now; the feed and favourites are still
  * buttons marked `aria-disabled`, because those pages do not exist. The active pill is
  * driven by the current address (`aria-current` for the link, `data-active` for the feed).
  */
-export default function SiteHeader({ variant }: SiteHeaderProps) {
+export default function SiteHeader({ variant }: LayoutVariantProps) {
   const { email, logout } = useAuth();
   const { pathname } = useLocation();
   const feedActive = !pathname.startsWith(ROUTES.fridge);

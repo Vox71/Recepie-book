@@ -47,7 +47,7 @@ export default function AddProductForm({
       });
       onSaved();
     } catch (cause) {
-      if (cause instanceof ApiError && cause.status === 401) {
+      if (cause instanceof ApiError && cause.isUnauthorized()) {
         onUnauthorized();
         return;
       }

@@ -41,7 +41,7 @@ export default function LoginPage() {
       const state = location.state as LoginLocationState | null;
       navigate(state?.from ?? ROUTES.fridge, { replace: true });
     } catch (cause) {
-      if (cause instanceof ApiError && cause.status === 401) {
+      if (cause instanceof ApiError && cause.isUnauthorized()) {
         setError('Неверный email или пароль');
       } else {
         setError(cause instanceof Error ? cause.message : 'Не удалось войти');
