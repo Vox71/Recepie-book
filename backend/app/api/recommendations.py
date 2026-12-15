@@ -5,7 +5,7 @@ from __future__ import annotations
 from flask import Blueprint, jsonify
 
 from ..context import get_db, get_settings
-from ..security import current_user_id, token_required
+from ..security import current_user_id, rate_limit, token_required
 from ..services import recommendation_service
 
 bp = Blueprint("recommendations", __name__)
@@ -13,6 +13,7 @@ bp = Blueprint("recommendations", __name__)
 
 @bp.get("/suggest_recipes")
 @token_required
+@rate_limit("recommendations")
 def suggest_recipes() -> tuple:
     """Suggest recipes for the expired products of the current user."""
     return (
@@ -25,6 +26,7 @@ def suggest_recipes() -> tuple:
 
 @bp.get("/recommend_recipes")
 @token_required
+@rate_limit("recommendations")
 def recommend_recipes() -> tuple:
     """Recommend recipes by fridge contents, allergies and preferences."""
     return (

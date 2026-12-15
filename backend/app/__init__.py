@@ -29,6 +29,7 @@ def create_app(settings: Settings | None = None) -> Flask:
     """Build a Flask application instance."""
     app = Flask(__name__)
     app.config["SETTINGS"] = settings or Settings.from_env()
+    app.config["MAX_CONTENT_LENGTH"] = app.config["SETTINGS"].max_content_length
     app.json.sort_keys = False
 
     _configure_logging(app.config["SETTINGS"])

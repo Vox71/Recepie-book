@@ -11,7 +11,7 @@ from flask import Blueprint, jsonify
 
 from ..context import get_db, get_settings
 from ..integrations.vkusvill import VkusvillClient
-from ..security import current_user_id, token_required
+from ..security import current_user_id, rate_limit, token_required
 from ..services import cart_service
 from ..validation import json_object_body
 
@@ -20,6 +20,7 @@ bp = Blueprint("cart", __name__)
 
 @bp.post("/cart_link")
 @token_required
+@rate_limit("cart")
 def cart_link() -> tuple:
     """Create a Vkusvill cart with the ingredients missing from the fridge."""
     payload = json_object_body()

@@ -24,6 +24,7 @@ DEFAULT_SMART_RECOMMENDATIONS_LIMIT = 5
 DEFAULT_SMART_RECOMMENDATIONS_NEIGHBOURS = 10
 DEFAULT_RATE_LIMIT_MAX_REQUESTS = 10
 DEFAULT_RATE_LIMIT_WINDOW_SECONDS = 60
+DEFAULT_MAX_CONTENT_LENGTH = 1_048_576
 DEFAULT_LOG_LEVEL = "INFO"
 DEFAULT_CORS_ORIGINS = ("http://localhost:3000",)
 DEFAULT_EMBEDDING_MODEL = "all-MiniLM-L6-v2"
@@ -111,6 +112,7 @@ class Settings:
         self.rate_limit_window_seconds = _as_int(
             env.get("RATE_LIMIT_WINDOW_SECONDS"), DEFAULT_RATE_LIMIT_WINDOW_SECONDS
         )
+        self.max_content_length = _as_int(env.get("MAX_CONTENT_LENGTH"), DEFAULT_MAX_CONTENT_LENGTH)
         self.log_level = (env.get("LOG_LEVEL") or DEFAULT_LOG_LEVEL).upper()
 
     @classmethod

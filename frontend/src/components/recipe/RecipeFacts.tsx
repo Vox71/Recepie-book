@@ -1,4 +1,5 @@
 import type { RecipeDto, RecipeNutritionDto } from '../../api/recipes';
+import { stepWord } from './plural';
 import styles from './RecipeFacts.module.css';
 
 interface RecipeFactsProps {
@@ -42,20 +43,10 @@ function nutritionLine(nutrition: RecipeNutritionDto | null): string {
   return `КБЖУ ${basis}: ${formatNumber(calories)} ккал · Б ${formatNumber(protein)} г · Ж ${formatNumber(fat)} г · У ${formatNumber(carbs)} г`;
 }
 
-function stepsLabel(count: number): string {
-  if (count % 10 === 1 && count % 100 !== 11) {
-    return 'шаг';
-  }
-  if ([2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100)) {
-    return 'шага';
-  }
-  return 'шагов';
-}
-
 function detailLine(recipe: RecipeDto): { text: string; complete: boolean } {
   const stepCount = recipe.steps?.length ?? 0;
   if (stepCount > 0) {
-    return { text: `Расписанный рецепт: ${stepCount} ${stepsLabel(stepCount)}`, complete: true };
+    return { text: `Расписанный рецепт: ${stepCount} ${stepWord(stepCount)}`, complete: true };
   }
   if (recipe.instructions?.trim()) {
     return { text: 'Расписанный рецепт: есть инструкция', complete: true };

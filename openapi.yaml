@@ -284,6 +284,10 @@ paths:
     put:
       tags: [Recipes]
       summary: Обновить рецепт по ID
+      description: >
+        Легаси-маршрут общего каталога, по умолчанию отключён
+        (LEGACY_API_ENABLED=false). Для своего рецепта используйте
+        PUT /profile/recipes/{id}.
       requestBody:
         required: true
         content:
@@ -313,6 +317,10 @@ paths:
     delete:
       tags: [Recipes]
       summary: Удалить рецепт по ID
+      description: >
+        Легаси-маршрут общего каталога, по умолчанию отключён
+        (LEGACY_API_ENABLED=false). Для своего рецепта используйте
+        DELETE /profile/recipes/{id}.
       responses:
         '200':
           description: Рецепт удалён

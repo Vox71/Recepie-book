@@ -20,6 +20,7 @@ bp = Blueprint("recipes", __name__)
 
 
 @bp.get("/recipes")
+@rate_limit("catalog")
 def list_recipes() -> tuple:
     """Return a page of recipes: ``?limit=&offset=&search=`` (CONTRIBUTION.md §4)."""
     limit = query_int("limit", default=DEFAULT_PAGE_LIMIT, minimum=1, maximum=MAX_PAGE_LIMIT)
@@ -48,6 +49,7 @@ def create_recipe() -> tuple:
 
 
 @bp.get("/recipes/<int:recipe_id>")
+@rate_limit("catalog")
 def get_recipe(recipe_id: int) -> tuple:
     """Return a single recipe or 404."""
     return jsonify(recipe_service.get_recipe(get_db(), recipe_id)), 200
@@ -55,12 +57,14 @@ def get_recipe(recipe_id: int) -> tuple:
 
 @bp.put("/recipes/<int:recipe_id>")
 def update_recipe(recipe_id: int) -> tuple:
-    """Overwrite a recipe or return 404."""
+    """Overwrite a legacy recipe or return 404; disabled unless LEGACY_API_ENABLED=true."""
+    require_legacy_api()
     payload = json_object_body()
     return jsonify(recipe_service.update_recipe(get_db(), recipe_id, payload)), 200
 
 
 @bp.delete("/recipes/<int:recipe_id>")
 def delete_recipe(recipe_id: int) -> tuple:
-    """Delete a recipe or return 404."""
+    """Delete a legacy recipe or return 404; disabled unless LEGACY_API_ENABLED=true."""
+    require_legacy_api()
     return jsonify(recipe_service.delete_recipe(get_db(), recipe_id)), 200
