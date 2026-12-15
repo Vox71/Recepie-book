@@ -19,9 +19,8 @@ MAX_SHORT_FIELD_LENGTH = 255
 MAX_TEXT_FIELD_LENGTH = 10000
 MAX_LIST_LENGTH = 100
 MIN_PASSWORD_LENGTH = 8
-# The limits below mirror the column types declared in app/schema.sql
-#, so oversized input fails with 400 instead of a database
-# error:
+# The limits below mirror the column types declared in app/schema.sql, so oversized
+# input fails with 400 instead of a database error:
 MAX_USERNAME_LENGTH = 80  # users.username
 MAX_EMAIL_LENGTH = 120  # users.email
 MAX_RECIPE_NAME_LENGTH = 200  # recipes.recipe_name
