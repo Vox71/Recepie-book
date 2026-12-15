@@ -12,6 +12,7 @@ import {
 } from '../api/userRecipes';
 import type { UserRecipeIngredientInput } from '../api/userRecipes';
 import { recipePath } from '../app/routes';
+import RecipeFacts from '../components/recipe/RecipeFacts';
 import { useAuth } from '../auth/AuthContext';
 import styles from './MyRecipesPage.module.css';
 
@@ -254,9 +255,12 @@ export default function MyRecipesPage() {
             <ul className={styles.list}>
               {recipes.map((recipe) => (
                 <li key={recipe.id} className={styles.item}>
-                  <Link to={recipePath(recipe.id)} className={styles.itemLink}>
-                    {recipe.name}
-                  </Link>
+                  <div>
+                    <Link to={recipePath(recipe.id)} className={styles.itemLink}>
+                      {recipe.name}
+                    </Link>
+                    <RecipeFacts recipe={recipe} />
+                  </div>
                   <div className={styles.actions}>
                     <button
                       type="button"
@@ -298,6 +302,10 @@ export default function MyRecipesPage() {
 
             <fieldset className={styles.ingredients}>
               <legend className={styles.caption}>Ингредиенты, граммы</legend>
+              <p className={styles.ingredientsHint}>
+                Название можно ввести любое: если продукта ещё нет в каталоге, он сохранится как
+                новый ингредиент этого рецепта.
+              </p>
               {rows.map((row, index) => (
                 <div key={index} className={styles.ingredientRow}>
                   <input

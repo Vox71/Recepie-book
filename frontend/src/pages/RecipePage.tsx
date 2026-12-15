@@ -469,6 +469,7 @@ export default function RecipePage() {
       {timerStep !== null ? (
         <TimerDialog
           stepNumber={timerStep}
+          initialMinutes={view.minutes}
           busy={timerStartBusy}
           error={timerStartError}
           onStart={(minutes, label) => void handleTimerStart(minutes, label)}

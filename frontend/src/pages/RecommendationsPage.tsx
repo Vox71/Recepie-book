@@ -7,6 +7,7 @@ import { ApiError } from '../api/client';
 import { getRecommendations } from '../api/recommendations';
 import type { RecommendationResponse } from '../api/recommendations';
 import { ROUTES, recipePath } from '../app/routes';
+import RecipeFacts from '../components/recipe/RecipeFacts';
 import { useAuth } from '../auth/AuthContext';
 import styles from './RecommendationsPage.module.css';
 
@@ -180,6 +181,7 @@ export default function RecommendationsPage() {
                   </span>
                   <span>{difficultyLabel(recipe.difficulty_level)}</span>
                 </p>
+                <RecipeFacts recipe={recipe} />
 
                 {missing.length === 0 ? (
                   <p className={styles.ready}>Все продукты есть в холодильнике</p>

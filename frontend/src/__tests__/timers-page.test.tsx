@@ -169,6 +169,7 @@ describe('timers on the recipe page', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Таймер для шага 2' });
     const minutes = within(dialog).getByLabelText('Минуты');
+    expect(minutes).toHaveValue(30);
     await user.clear(minutes);
     await user.type(minutes, '5');
     await user.click(within(dialog).getByRole('button', { name: 'Запустить' }));
