@@ -2,7 +2,7 @@
 line-length = 100
 target-version = ["py311"]
 
-# Задача 7 спринта 2: покрытие измеряется вместе с ветвями (docs/test-coverage.md).
+# Coverage is measured together with branches.
 # source = app, поэтому тесты, conftest и сам main.py в метрику не попадают, а
 # --fail-under не даёт заменить тесты «зелёным» прогоном без базы.
 [tool.coverage.run]

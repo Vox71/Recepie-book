@@ -2,7 +2,7 @@
 
 The user story: "как пользователь, я хочу видеть таймеры в рецепте, чтобы было удобнее
 засекать время".  The server owns the deadline, the browser only renders it, so a timer
-survives a reload and a second device and never drifts (docs/timer.md).
+survives a reload and a second device and never drifts.
 
 All routes are personal: the owner is taken from the token only.
 """

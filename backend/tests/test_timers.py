@@ -1,8 +1,5 @@
 """Timers: ``/timers`` (start), ``/timers/active`` (list) and ``/timers/{id}`` (cancel).
 
-Sprint 3, task 1, user story "как пользователь, я хочу видеть таймеры в рецепте, чтобы
-было удобнее засекать время".
-
 The rules checked here are the ones that make a timer reliable:
 
 * the deadline is computed by the database (``started_at + duration``), not by the
@@ -12,7 +9,7 @@ The rules checked here are the ones that make a timer reliable:
 * the owner always comes from the token, and a timer of another user is a 404;
 * an expired timer is closed by the read itself, so no background worker is needed.
 
-The countdown itself lives in the browser (``docs/timer.md``): the answer carries
+The countdown itself lives in the browser: the answer carries
 ``ends_at`` and ``server_time``, and the client renders the difference with a monotonic
 clock, so these tests assert the pair, not a ticking counter.
 """

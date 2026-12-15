@@ -1,6 +1,6 @@
 """Unit tests of the stub recommendation module (``app/ml``) without a database.
 
-The two cases cover the components of ``ml_planning/ml_plan`` that can be checked
+The two cases cover the components of the recommendation module that can be checked
 without HTTP: preprocessing with the allergen filter, and the KNN ranking with the
 fridge bonus.  The endpoint itself is covered by ``tests/test_smart_recommendations.py``.
 """

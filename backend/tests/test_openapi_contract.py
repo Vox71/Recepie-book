@@ -393,7 +393,7 @@ def test_timer_answers_match_the_contract(db_client, register_user):
     """Timers (sprint 3, task 1): created, listed, cancelled and the documented failures.
 
     The deadline pair ``ends_at``/``server_time`` is what the browser needs to render a
-    countdown without drift (``docs/timer.md``), so both values must be ``date-time``
+    countdown without drift, so both values must be ``date-time``
     with an offset and must be consistent with ``remaining_seconds``.
     """
     _, token = register_user(email="timers@example.com")
@@ -430,7 +430,7 @@ def test_timer_answers_match_the_contract(db_client, register_user):
 
 
 def test_a_parsed_recipe_matches_the_contract(db_client, db):
-    """Sprint 3, task 2: steps, servings and nutrition are part of the Recipe schema."""
+    """Steps, servings and nutrition are part of the Recipe schema."""
     db_client.post("/recipes", json=RECIPE_PAYLOAD)
     recipe_id = db_client.get("/recipes").get_json()[0]["id"]
     db.execute("UPDATE recipes SET servings = 4 WHERE id = %s", (recipe_id,))

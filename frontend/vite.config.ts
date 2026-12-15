@@ -25,10 +25,9 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: false,
     /**
-     * Coverage of the client (sprint 3, task 5). The report is measured over the sources of
-     * the application; the bootstrap, the test setup, the mock data and the assets are
-     * excluded on purpose, and docs/test-coverage.md explains every exclusion. The same
-     * threshold is enforced in Frontend CI, so a drop fails the build instead of being
+     * Coverage of the client. The report is measured over the sources of the application;
+     * the bootstrap, the test setup, the mock data and the assets are excluded on purpose.
+     * The same threshold is enforced in Frontend CI, so a drop fails the build instead of being
      * noticed later.
      */
     coverage: {

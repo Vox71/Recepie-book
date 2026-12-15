@@ -1,8 +1,8 @@
-"""Task 6.2 of sprint 2: ranking metrics of the v1 model against the baseline.
+"""Ranking metrics of the v1 model against the baseline.
 
 The question the numbers answer is the one of the fridge: *the user has a few products -
 does the service find recipes that actually use them?*  The protocol is
-**leave-one-ingredient-out**, the one named in ``docs/sprint-2-plan.md``:
+**leave-one-ingredient-out**, the evaluation protocol:
 
 1. take a recipe of the corpus and hide one of its ingredients ``x``;
 2. the rest of its ingredient list is the query - as if those products were in the fridge;
@@ -20,12 +20,11 @@ Over all recipes and all their ingredients this gives one number per metric:
 Two strategies run on the same queries and the same corpus:
 
 * ``baseline`` - the bag-of-lemmas vector of ``app.ml.vectorizer`` (weight 1.0 per lemma),
-  i.e. what the module did before task 6.0;
+  i.e. what the module did before the trained model;
 * ``v1`` - the TF-IDF model of ``app.ml.model``.
 
 The command fails (exit code 1) when v1 is not better than the baseline on ``P@k`` and
-``MRR`` - that is the acceptance criterion of task 6.0.  The numbers of the last run are
-recorded in ``docs/recommendation-model.md``.
+``MRR`` - that is the acceptance criterion.
 
 Usage (from ``backend/``)::
 

@@ -2,7 +2,7 @@
 
 The server speaks JSON-RPC 2.0 over HTTP at ``https://mcp.vkusvill.ru/mcp`` and needs
 ``MCP-Protocol-Version`` on every call; it is stateless, so no session is opened.  The
-public tools used here — product search and cart link — work without OAuth; the
+public tools used here — product search and cart link — work without user authorization; the
 personalized tools (order history, personal discounts, availability by address) would
 need it and are out of scope.
 

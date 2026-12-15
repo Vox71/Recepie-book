@@ -1,4 +1,4 @@
-"""Task 6.0 of sprint 2: the TF-IDF model v1 of the recommendation module.
+"""TF-IDF model v1 of the recommendation module.
 
 The stub of ``app/ml`` vectorized an ingredient list as a bag of lemmas: every word got
 the weight 1.0, so ``соль``, ``масло`` and ``вода`` pulled the answer as strongly as
@@ -10,9 +10,9 @@ What the model is, and what it is not:
 
 * it is *unsupervised*: nothing but the ingredient lists of the catalogue is needed, so
   it can be retrained on the imported dataset without any user data;
-* it is *not* SBERT: ``ml_planning/ml_plan`` names sentence embeddings as the target
-  vectorizer, v1 keeps the sparse TF-IDF vector and SBERT stays an ablation on the
-  optional ML stack (``EMBEDDINGS_ENABLED``);
+* it is *not* SBERT: sentence embeddings are the optional target vectorizer, v1 keeps
+  the sparse TF-IDF vector and SBERT stays an ablation on the optional ML stack
+  (``EMBEDDINGS_ENABLED``);
 * it is *one artifact*: a dictionary of IDF weights in JSON, so a deployment carries the
   trained model as a file and needs no extra dependency.  ``joblib``/``pickle`` are not
   used on purpose: a JSON file is readable, diffable and cannot execute code when it is

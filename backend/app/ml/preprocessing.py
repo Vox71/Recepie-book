@@ -1,7 +1,7 @@
 """Component 1 of the stub module: preprocessing of the recipe texts.
 
-``ml_planning/ml_plan`` asks for "нормализация рецептов, удаление стоп-слов,
-лемматизация".  Normalization and stop words are exact, the lemmatizer is a *naive*
+The ML module uses normalization, stop-word removal and lemmatization.
+Normalization and stop words are exact, the lemmatizer is a *naive*
 suffix table (one ending per token) instead of ``pymorphy2``: the stub must not add a
 dependency, while the property the module needs is preserved - the same product in
 different forms has to produce the same lemma (``яйца``/``яйцо``, ``peanuts``/``peanut``).

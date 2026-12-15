@@ -20,7 +20,7 @@ MAX_TEXT_FIELD_LENGTH = 10000
 MAX_LIST_LENGTH = 100
 MIN_PASSWORD_LENGTH = 8
 # The limits below mirror the column types declared in app/schema.sql
-# (docs/db_scheme.png), so oversized input fails with 400 instead of a database
+#, so oversized input fails with 400 instead of a database
 # error:
 MAX_USERNAME_LENGTH = 80  # users.username
 MAX_EMAIL_LENGTH = 120  # users.email
@@ -34,7 +34,7 @@ MAX_PRODUCT_NAME_LENGTH = 100  # fridge_items.product_name
 MAX_TERM_LENGTH = 100  # user_allergy_preferences.allergy_name
 # A recipe declares its time in minutes (recipes.cooking_time_minutes); a timer counts
 # seconds, so a step like "варить 90 секунд" is expressible.  A day is the upper bound:
-# anything longer is a reminder, not a cooking timer (docs/timer.md).
+# anything longer is a reminder, not a cooking timer.
 MIN_COOKING_TIME_MINUTES = 1  # recipes.cooking_time_minutes
 MAX_COOKING_TIME_MINUTES = 1440  # recipes.cooking_time_minutes
 MAX_TIMER_DURATION_SECONDS = 86400  # timers.duration_seconds

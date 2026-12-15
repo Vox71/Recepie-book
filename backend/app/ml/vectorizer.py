@@ -1,21 +1,21 @@
 """Component 2 of the stub module: vectorization ("преобразование текстов рецептов").
 
-``ml_planning/ml_plan`` names SBERT as the vectorizer of the module.  The stub uses it
+SBERT is the target vectorizer of the module. It is used
 when the optional ML stack is installed and switched on (``EMBEDDINGS_ENABLED``, see
 ``app/embeddings.py``, which imports the heavy stack lazily) and otherwise falls back to
 a sparse bag-of-lemmas vector.  The fallback keeps the endpoint runnable - and the test
 suite deterministic - without ``torch``.
 
-Sprint 2, task 6.0 adds a third backend on the same sparse vectors: the trained TF-IDF
-model of ``app.ml.model``.  When its artifact is loaded, every lemma weighs its IDF
+The trained TF-IDF model of ``app.ml.model`` is a third backend on the same sparse
+vectors. When its artifact is loaded, every lemma weighs its IDF
 instead of 1.0, so common ingredients stop dominating the answer.
 
-Practice 6, variant 5 makes the backends substitutable: every backend is a
+The backends are substitutable: every backend is a
 :class:`TextEncoder` with ``encode``, ``centroid`` and ``similarity``.  The pipeline gets
 one encoder and never asks which backend it is.  The order of the choice stays explicit
 and is reported in the statistics of a request:
 
-1. SBERT, when it is switched on and available (the target of ``ml_plan``);
+1. SBERT, when it is switched on and available;
 2. the trained model v1, when the artifact exists;
 3. the bag-of-lemmas fallback, which needs nothing at all.
 """

@@ -26,7 +26,7 @@ function formatRemaining(seconds: number): string {
  *
  * The countdown is `ends_at - (device clock + skew)`, where the skew is fixed once from
  * `server_time`: the server owns the deadline, so a wrong clock of the device or a slow
- * reload cannot move it (docs/timer.md).
+ * reload cannot move it.
  */
 export default function TimersPanel({
   timers,

@@ -8,7 +8,7 @@
 --   recipes.cooking_time_minutes  new, nullable: the time a recipe takes, 1..1440
 --                                 minutes.  It stays NULL for every recipe imported
 --                                 from povarenok: the dataset has no time at all
---                                 (docs/sprint-2-plan.md, "Чего нет").  POST /timers
+--                                 POST /timers
 --                                 uses it as the default duration of a timer.
 
 ALTER TABLE IF EXISTS recipes ADD COLUMN IF NOT EXISTS cooking_time_minutes integer;

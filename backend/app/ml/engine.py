@@ -1,6 +1,6 @@
 """Components 3, 5 and 6 of the stub module: the pipeline itself.
 
-The steps follow the activity diagram of ``ml_planning/image.png``:
+The pipeline steps:
 
 1. the favourite recipes of the user form the training sample (component 3);
 2. the recipes are preprocessed - normalization, stop words, lemmatization

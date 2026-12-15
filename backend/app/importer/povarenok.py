@@ -3,8 +3,7 @@
 The Kaggle dataset ``rogozinushka/povarenok-recipes`` is a table of three columns:
 ``url``, ``name`` and ``ingredients`` (a mapping ``{ingredient: quantity}``). It has no
 instructions, servings or difficulty, so an imported recipe keeps ``instruction`` and
-``difficulty_level`` NULL and is recognised by ``recipes.source_url``
-(docs/db_schema.md).
+``difficulty_level`` NULL and is recognised by ``recipes.source_url``.
 
 Two invariants of this module:
 

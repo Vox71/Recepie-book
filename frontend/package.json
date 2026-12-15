@@ -2,7 +2,7 @@
   "name": "recepie-book-frontend",
   "private": true,
   "version": "0.1.0",
-  "description": "React + TypeScript client of Recepie-book (sprint 3, task 3: skeleton and routing).",
+  "description": "React + TypeScript client of Recepie-book.",
   "type": "module",
   "engines": {
     "node": ">=22.12"

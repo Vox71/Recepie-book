@@ -15,8 +15,7 @@ def save_preferences(db: Database, payload: dict) -> dict:
     openapi.yaml notes that this endpoint is not protected by a token and takes
     ``user_id`` from the request body, therefore the value is validated against
     existing users. The text columns of ``users`` and the normalized rows of
-    ``user_allergy_preferences`` are written in a single transaction
-    (docs/db_scheme.png).
+    ``user_allergy_preferences`` are written in a single transaction.
     """
     user_id = require_positive_int(payload, "user_id")
     allergies = require_list_of_terms(payload, "allergies", required=False)

@@ -18,8 +18,7 @@ DEFAULT_DB_POOL_MIN = 1
 DEFAULT_DB_POOL_MAX = 10
 DEFAULT_DB_CONNECT_TIMEOUT = 5
 DEFAULT_RECOMMENDATIONS_LIMIT = 10
-# The stub ML module answers with a shorter list: the diagram of ml_planning/ml_plan
-# ends with "top-5 safe recipes", and KNN looks at this many neighbours.
+# The ML module returns top-5 safe recipes; KNN looks at this many neighbours.
 DEFAULT_SMART_RECOMMENDATIONS_LIMIT = 5
 DEFAULT_SMART_RECOMMENDATIONS_NEIGHBOURS = 10
 DEFAULT_RATE_LIMIT_MAX_REQUESTS = 10
@@ -28,8 +27,8 @@ DEFAULT_MAX_CONTENT_LENGTH = 1_048_576
 DEFAULT_LOG_LEVEL = "INFO"
 DEFAULT_CORS_ORIGINS = ("http://localhost:3000",)
 DEFAULT_EMBEDDING_MODEL = "all-MiniLM-L6-v2"
-# Official public MCP server of Vkusvill (sprint 5, task 5); the search and the cart
-# link work without OAuth, personalized tools would need it.
+# Official public MCP server of Vkusvill; the search and the cart link need no user
+# authorization; personalized tools would need it.
 DEFAULT_VKUSVILL_MCP_URL = "https://mcp.vkusvill.ru/mcp"
 DEFAULT_VKUSVILL_MCP_TIMEOUT = 10
 TRUE_VALUES = frozenset({"1", "true", "yes", "on"})

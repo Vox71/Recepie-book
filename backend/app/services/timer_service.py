@@ -4,7 +4,7 @@ A user opens a recipe and starts a timer for the time the recipe declares.  The 
 stores an absolute deadline (``timers.ends_at``) and answers with the pair
 ``ends_at``/``server_time``; the client renders ``ends_at - server_time`` with a
 monotonic clock, so the countdown does not drift and does not depend on the clock of
-the device (docs/timer.md).
+the device.
 
 The owner is always taken from the token (CONTRIBUTION.md §3): the body cannot choose
 ``user_id``, and a timer of another user is reported as missing (404).

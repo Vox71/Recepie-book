@@ -2,7 +2,7 @@
 
 ``password`` stores the password *hash* (see ``app.security``), while ``allergies``
 and ``preferences`` store comma separated terms: the text form of the rows that
-``user_allergy_preferences`` keeps normalized (docs/db_scheme.png).
+``user_allergy_preferences`` keeps normalized.
 """
 
 from __future__ import annotations

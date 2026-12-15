@@ -6,11 +6,11 @@
 -- A timer is stored as an absolute deadline, not as a counter: ends_at is computed by
 -- the database (now() + duration), so a restart of the process, a second gunicorn
 -- worker or a reloaded page cannot shift it.  The client only renders
--- "ends_at - server_time" with a monotonic clock (docs/timer.md).
+-- "ends_at - server_time" with a monotonic clock.
 --
 -- started_at/ends_at/closed_at are timestamptz, unlike the other timestamp columns of
 -- the schema, which follow the diagram: a naive time in a timer breaks on a time zone
--- change or a DST switch.  The deviation is documented in docs/db_schema.md.
+-- change or a DST switch.
 
 -- The table references users and recipes, so it is created only when both exist: on a
 -- brand-new database the migrations run before schema.sql creates them, and there
