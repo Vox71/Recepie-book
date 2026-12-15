@@ -5,6 +5,7 @@ import { ApiError } from '../api/client';
 import { listFavorites, removeFavorite } from '../api/favorites';
 import type { RecipeDto } from '../api/recipes';
 import { ROUTES, recipePath } from '../app/routes';
+import RecipeFacts from '../components/recipe/RecipeFacts';
 import { useAuth } from '../auth/AuthContext';
 import styles from './FavoritesPage.module.css';
 
@@ -152,6 +153,7 @@ export default function FavoritesPage() {
                   </Link>
                 </h2>
                 <p className={styles.ingredients}>{recipe.ingredients}</p>
+                <RecipeFacts recipe={recipe} />
               </div>
               <button
                 type="button"

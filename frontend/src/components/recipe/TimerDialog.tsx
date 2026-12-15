@@ -5,6 +5,7 @@ import styles from './TimerDialog.module.css';
 
 interface TimerDialogProps {
   stepNumber: number;
+  initialMinutes?: number | null;
   busy: boolean;
   error: string | null;
   onStart: (minutes: number, label: string) => void;
@@ -16,17 +17,23 @@ const MAX_MINUTES = 1440;
 
 /**
  * Small form to start a timer for one step. `recipe_steps` has no per-step duration, so
- * the user sets the minutes explicitly; the label is prefilled with the step number and
- * can be changed ("Духовка").
+ * the minutes default to the recipe cooking time (if known) and can be changed; the label
+ * is prefilled with the step number and can be changed ("Духовка").
  */
 export default function TimerDialog({
   stepNumber,
+  initialMinutes,
   busy,
   error,
   onStart,
   onClose,
 }: TimerDialogProps) {
-  const [minutes, setMinutes] = useState(String(DEFAULT_MINUTES));
+  const [minutes, setMinutes] = useState(() => {
+    if (initialMinutes === null || initialMinutes === undefined || initialMinutes <= 0) {
+      return String(DEFAULT_MINUTES);
+    }
+    return String(Math.min(Math.round(initialMinutes), MAX_MINUTES));
+  });
   const [label, setLabel] = useState(`Шаг ${stepNumber}`);
   const parsed = Number(minutes);
   const valid = Number.isInteger(parsed) && parsed >= 1 && parsed <= MAX_MINUTES;

@@ -209,7 +209,7 @@ npm run typecheck && npm run lint && npm run format:check && npm run build
 Текущее состояние:
 
 - backend: **284 теста**, покрытие **89,8 %** строк;
-- frontend: **121 тест**, покрытие **90,7 %** строк и **80,53 %** ветвей;
+- frontend: **124 теста**, покрытие **90,5 %** строк и **80,42 %** ветвей;
 - CI: `backend-tests.yml`, `backend-smart-recommendations-ci.yml`, `frontend-ci.yml`,
   `docker-image.yml`.
 

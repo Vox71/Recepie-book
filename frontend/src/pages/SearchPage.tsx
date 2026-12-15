@@ -6,6 +6,7 @@ import { ApiError } from '../api/client';
 import { searchRecipes } from '../api/recipes';
 import type { RecipeDto } from '../api/recipes';
 import { recipePath } from '../app/routes';
+import RecipeFacts from '../components/recipe/RecipeFacts';
 import { useAuth } from '../auth/AuthContext';
 import styles from './SearchPage.module.css';
 
@@ -151,6 +152,7 @@ export default function SearchPage() {
                 </Link>
               </h2>
               <p className={styles.ingredients}>{recipe.ingredients}</p>
+              <RecipeFacts recipe={recipe} />
             </li>
           ))}
         </ul>
