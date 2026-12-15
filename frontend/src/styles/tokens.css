@@ -3,7 +3,7 @@
  * The values are measured from the mockups in `frontend/design/*.png`: the palette was
  * sampled pixel by pixel (ImageMagick), the sizes are read off the 1440 px frames.
  * Nothing in the components may use a raw hex or a raw size: a colour or a step of the
- * scale changes here and nowhere else. `docs/design-system.md` explains each group.
+ * scale changes here and nowhere else. Components consume these tokens instead of raw values.
  */
 :root {
   /* Palette */

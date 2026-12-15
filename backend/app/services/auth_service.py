@@ -29,7 +29,7 @@ def _terms(payload: dict, field: str) -> list[str]:
 
     openapi.yaml accepts a string, an array or an object here, while the database
     stores comma separated text in ``users`` and one row per term in
-    ``user_allergy_preferences`` (docs/db_scheme.png), so the value is normalized.
+    ``user_allergy_preferences``, so the value is normalized.
     """
     value = payload.get(field)
     if value is None:

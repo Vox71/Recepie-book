@@ -74,7 +74,7 @@ def recommend_recipes(db: Database, user_id: int, settings: Settings) -> dict:
             "recipes": [],
         }
 
-    # The normalized table is the source of truth (docs/db_scheme.png); the text
+    # The normalized table is the source of truth; the text
     # column is kept as a fallback for rows written outside /user_preferences.
     allergies = users_model.list_user_allergies(db, user_id) or parse_terms(user["allergies"])
     preferences = parse_terms(user["preferences"])

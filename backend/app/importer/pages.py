@@ -3,10 +3,9 @@
 The Kaggle dataset behind ``recipes.source_url`` holds only ``url``, ``name`` and
 ``ingredients``.  The page itself is much richer, and it is marked up with
 **schema.org microdata** (``itemprop``), not JSON-LD: a parser that follows ``itemprop``
-survives the CSS redesigns the site does regularly, while a parser of class names does not
-(``docs/povarenok-pages.md``).
+survives the CSS redesigns the site does regularly, while a parser of class names does not.
 
-What the page publishes (measured on a live sample, ``docs/povarenok-pages.md``):
+What the page publishes:
 
 * ``h1[itemprop=name]``, ``div.article-text[itemprop=description]``, ``img[itemprop=image]``;
 * ``li[itemprop=recipeIngredient]`` — the same ingredients the dataset already has;

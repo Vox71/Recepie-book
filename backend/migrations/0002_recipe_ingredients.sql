@@ -1,5 +1,5 @@
 -- 0002: the recipe structure required by the imported povarenok dataset
--- (docs/db_schema.md, task "schema of the imported recipes").
+-- (schema of the imported recipes).
 --
 -- target state lives in app/schema.sql; this file only brings a database that was
 -- created before the change to that state. app/migrate.py applies the pending

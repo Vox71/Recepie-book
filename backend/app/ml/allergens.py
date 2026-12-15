@@ -1,7 +1,7 @@
 """Allergen dictionary and the safety filter of the recommendation module.
 
-Sprint 2, task 6.1 (``docs/sprint-2-plan.md``): the module decides whether a recipe is
-safe for a user with allergies.  The rules that make the decision trustworthy:
+The module decides whether a recipe is safe for a user with allergies. The rules that
+make the decision trustworthy:
 
 * the source of truth is ``recipe_ingredients`` (one row per ingredient, filled by the
   povarenok importer), not the flattened ``recipes.ingredients`` text; the text is only a
@@ -18,7 +18,7 @@ safe for a user with allergies.  The rules that make the decision trustworthy:
     lemmatizer of the stub reduces both pairs to one lemma, so the raw tokens decide.
 
 The dictionary lives in code, not in a database table: a new synonym needs a code review
-instead of a migration (``docs/db_schema.md``, "чего в схеме нет").
+instead of a migration.
 
 A user allergy term is first mapped onto a group (``молочные продукты`` -> ``milk``).  A
 term that names no group stays a plain term and is matched by lemma, so an unusual

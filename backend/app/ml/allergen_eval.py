@@ -1,13 +1,12 @@
-"""Quality metrics of the allergen filter on the labelled sample (sprint 2, task 6.1).
+"""Quality metrics of the allergen filter on the labelled sample.
 
 The sample (``tests/data/allergen_labeled_sample.json``) is a hand-labelled list of
 recipes: every entry names the allergen groups a person found in its ingredient list.
 The module compares the dictionary of ``app.ml.allergens`` with those labels and reports
 precision, recall, F1 and ``violation_rate`` - the share of allergens the filter missed.
 
-The acceptance criterion of the task is ``violation_rate = 0``: a missed allergen is a
-health risk, while a false positive only removes one recipe from the answer.  The numbers
-of the last run are recorded in ``docs/allergen-filter.md``.
+The acceptance criterion is ``violation_rate = 0``: a missed allergen is a health risk,
+while a false positive only removes one recipe from the answer.
 
 Usage (from ``backend/``)::
 

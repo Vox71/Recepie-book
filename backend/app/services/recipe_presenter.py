@@ -1,4 +1,4 @@
-"""Presentation of recipe rows for the API (sprint 2, task 5; sprint 3, task 2).
+"""Presentation of recipe rows for the API.
 
 Every address that answers with a recipe - ``GET /recipes``, ``GET /recipes/{id}``,
 ``GET /favorite_recipes``, ``GET /suggest_recipes`` and both modes of
@@ -6,7 +6,7 @@ Every address that answers with a recipe - ``GET /recipes``, ``GET /recipes/{id}
 comes from the ``recipes`` row, while ``ingredient_list`` lives in
 ``recipe_ingredients``, ``steps`` in ``recipe_steps`` and ``nutrition`` in
 ``recipe_nutrition``, so the list of a page costs exactly three extra queries here instead
-of three per recipe (``docs/sprint-2-plan.md``, decision on the size of the answer).
+of three per recipe.
 """
 
 from __future__ import annotations

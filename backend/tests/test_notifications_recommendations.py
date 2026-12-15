@@ -137,7 +137,7 @@ def test_suggest_recipes_uses_the_expired_products(db_client, register_user, add
         "missing_ingredients",
     }
 
-    # generated_recipes keeps what was offered (docs/db_scheme.png).
+    # generated_recipes keeps what was offered.
     rows = db.fetch_all(
         """
         SELECT r.recipe_name

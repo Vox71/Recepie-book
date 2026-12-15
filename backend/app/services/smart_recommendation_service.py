@@ -2,7 +2,7 @@
 
 ``recommendation_service.recommend_recipes`` delegates here when
 ``SMART_RECOMMENDATIONS_ENABLED`` is on, which makes the flag a real switch between the
-baseline scoring and the module of ``ml_planning/ml_plan``.  The answer keeps the
+baseline scoring and the ML module.  The answer keeps the
 contract of ``openapi.yaml`` (``message`` plus ``recipes``), so no API schema changes:
 
 * data of the user: favourites (training sample), fridge (context) and allergies;
@@ -44,14 +44,14 @@ def recommend_recipes(db: Database, user_id: int, settings: Settings) -> dict:
             "recipes": [],
         }
 
-    # The normalized table is the source of truth (docs/db_scheme.png); the text column
+    # The normalized table is the source of truth; the text column
     # stays a fallback for rows written outside /user_preferences.
     allergies = users_model.list_user_allergies(db, user_id) or parse_terms(user["allergies"])
     recipes = recipes_model.list_all_recipes(db)
     # recipe_ingredients drives the allergen filter; the engine falls back to the
     # ingredients text for recipes created through POST /recipes.
     ingredient_names = recipes_model.list_ingredient_names(db, [int(row["id"]) for row in recipes])
-    # Trained artifact of the v1 model (task 6.0).  It is optional: without the file the
+    # Trained artifact of the v1 model. It is optional: without the file the
     # pipeline keeps the bag-of-lemmas fallback, so a fresh installation works as before.
     tfidf_model = engine.artifact_for_settings(settings)
     outcome = engine.recommend_safe_recipes(

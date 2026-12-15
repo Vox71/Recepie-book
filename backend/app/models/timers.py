@@ -3,8 +3,7 @@
 A timer is an absolute deadline, never a counter: ``ends_at`` is computed by PostgreSQL
 in the same statement that inserts the row, and ``remaining_seconds``/``server_time``
 are computed by the same clock when the row is read.  That is what makes the countdown
-independent of the process, of a second gunicorn worker and of the clock of the device
-(docs/timer.md).
+independent of the process, of a second gunicorn worker and of the clock of the device.
 
 ``ends_at`` is a ``timestamptz`` (see ``app/schema.sql``): a naive timestamp would break
 on a time zone change or a DST switch.

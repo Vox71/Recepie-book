@@ -1,6 +1,5 @@
 -- Schema of the recipe application.
--- Tables, columns and foreign keys follow docs/db_scheme.png (docs/db_plan) plus the
--- extensions that the imported povarenok dataset requires (docs/db_schema.md):
+-- Tables, columns and foreign keys cover the imported povarenok dataset:
 --   users                    user accounts
 --   recipes                  recipes (manual ones and imported ones)
 --   recipe_ingredients       normalized ingredient lists of a recipe
@@ -16,7 +15,8 @@
 --   fridge_item_audit        audit trail of fridge items (trigger)
 -- The script is idempotent and executed by app.db.Database.ensure_schema().
 -- Deliberate deviations from the diagram are documented in README.md and
--- docs/db_schema.md; migrations that bring an existing database to this shape live
+-- The canonical schema is this file; migrations that bring an existing database to
+-- this shape live
 -- in backend/migrations (applied by app/migrate.py).
 
 CREATE TABLE IF NOT EXISTS users (
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS recipes (
     -- stay idempotent (INSERT ... ON CONFLICT (source_url) DO NOTHING).
     source_url       varchar(255),
     -- How long the recipe takes, in minutes: the default duration of a timer
-    -- (POST /timers, docs/timer.md).  NULL for every imported recipe - the
+    -- (POST /timers).  NULL for every imported recipe - the
     -- povarenok dataset has no time at all - so the client asks for the duration
     -- explicitly for them.
     cooking_time_minutes integer   CHECK (cooking_time_minutes BETWEEN 1 AND 1440),
@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS recipe_ingredients (
 );
 
 -- Ingredient lookups in the other direction: "which recipes contain milk?" is the
--- query behind allergen filtering (docs/db_schema.md).
+-- query behind allergen filtering.
 CREATE INDEX IF NOT EXISTS recipe_ingredients_name_idx ON recipe_ingredients (ingredient_name);
 
 -- Steps of a recipe, one row per step, as parsed from the source page (sprint 3, task 2).
@@ -127,7 +127,7 @@ CREATE INDEX IF NOT EXISTS recipe_steps_recipe_idx ON recipe_steps (recipe_id, s
 
 -- Nutrition of a recipe, at most one row per recipe, parsed from the source page.
 -- The page publishes two groups ("Готового блюда" and "100 г блюда"); per-serving values
--- are derivable from recipes.servings, so they are not stored (docs/povarenok-pages.md).
+-- are derivable from recipes.servings, so they are not stored.
 CREATE TABLE IF NOT EXISTS recipe_nutrition (
     recipe_id          integer        PRIMARY KEY
                        REFERENCES recipes (id) ON DELETE CASCADE,
@@ -208,9 +208,9 @@ CREATE INDEX IF NOT EXISTS recipe_ratings_user_value_idx
 -- Timers of a recipe (sprint 3, task 1). A timer is an absolute deadline, not a
 -- counter: ends_at is computed by the database, so a restart, a second worker or a
 -- reloaded page cannot shift it; the client only renders ends_at - server_time with a
--- monotonic clock (docs/timer.md).  started_at/ends_at/closed_at are timestamptz,
+-- monotonic clock.  started_at/ends_at/closed_at are timestamptz,
 -- unlike the other timestamp columns, which follow the diagram: a naive time breaks on
--- a time zone change or a DST switch (docs/db_schema.md).
+-- a time zone change or a DST switch.
 CREATE TABLE IF NOT EXISTS timers (
     id               serial       PRIMARY KEY,
     user_id          integer      NOT NULL REFERENCES users (id) ON DELETE CASCADE,

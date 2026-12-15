@@ -3,7 +3,7 @@
 -- The Kaggle dataset behind recipes.source_url has only url/name/ingredients.  The page
 -- itself carries schema.org microdata: steps, cooking time, servings and nutrition.  This
 -- migration adds the target columns and the two child tables that keep that data
--- structured (docs/povarenok-pages.md).
+-- structured.
 --
 -- Everything is guarded: on a brand-new database the migrations run before schema.sql
 -- creates recipes, and there schema.sql itself creates the same shape (see 0002/0004).
@@ -12,7 +12,7 @@ DO $$
 BEGIN
     IF to_regclass('public.recipes') IS NOT NULL THEN
         -- Steps of a manual recipe stay in instruction; the parser writes both: the
-        -- numbered text (old clients) and the rows below (docs/user_story.md, story 6).
+        -- numbered text (old clients) and the rows below.
         ALTER TABLE recipes ADD COLUMN IF NOT EXISTS servings integer;
         -- Which run enriched the row: parsed_at IS NULL means "no page parsed yet",
         -- parser_version lets a new parser re-run over old rows (--force by version).

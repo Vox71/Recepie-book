@@ -233,7 +233,7 @@ def test_import_fills_recipes_and_recipe_ingredients(db):
     )
 
     # The dataset has no instruction and no difficulty, so the columns stay NULL and the
-    # recipe is recognised by source_url (docs/db_schema.md).
+    # recipe is recognised by source_url.
     recipe = db.fetch_one(
         """
         SELECT id, recipe_name, ingredients, instruction, difficulty_level, source_url

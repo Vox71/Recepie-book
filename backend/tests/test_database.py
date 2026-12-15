@@ -1,4 +1,4 @@
-"""The database itself: the nine tables of ``docs/db_schema.md``.
+"""The database itself: the tables declared in ``app/schema.sql``.
 
 This file is the executable form of the ER diagram and covers everything that no
 endpoint touches: column types, keys, the triggers that fill the fridge history and
@@ -61,13 +61,13 @@ EXPECTED_COLUMNS = {
         "instruction": ("text", None),
         "difficulty_level": ("character varying", 50),
         "source_url": ("character varying", 255),
-        # Sprint 3, task 1: the default duration of a timer; NULL for imported recipes.
+        # The default duration of a timer; NULL for imported recipes.
         "cooking_time_minutes": ("integer", None),
-        # Sprint 3, task 2: what the page parser found and when.
+        # What the page parser found and when.
         "servings": ("integer", None),
         "parsed_at": ("timestamp with time zone", None),
         "parser_version": ("character varying", 20),
-        # Sprint 5, task 6: the owner of a user recipe; NULL for imported recipes.
+        # The owner of a user recipe; NULL for imported recipes.
         "owner_id": ("integer", None),
         "created_at": ("timestamp without time zone", None),
         "updated_at": ("timestamp without time zone", None),
@@ -132,7 +132,7 @@ EXPECTED_COLUMNS = {
         "id": ("integer", None),
         "user_id": ("integer", None),
         "recipe_id": ("integer", None),
-        # Sprint 5, task 1: "like" or "dislike", one row per user and recipe.
+        # "like" or "dislike", one row per user and recipe.
         "value": ("character varying", 8),
         "created_at": ("timestamp without time zone", None),
     },

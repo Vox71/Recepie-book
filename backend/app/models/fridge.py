@@ -1,6 +1,6 @@
 """SQL access layer for the ``fridge_items`` table (parameterised queries only).
 
-The primary key is ``item_id`` (docs/db_scheme.png); the API keeps exposing it as
+The primary key is ``item_id``; the API keeps exposing it as
 ``id`` (see ``app.serializers``).
 """
 

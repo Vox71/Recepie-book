@@ -8,9 +8,9 @@ important things:
 * the candidate ranking is compared for BM25, positive-PMI co-occurrence and a weighted
   hybrid, not only for the old TF-IDF model.
 
-The protocol remains leave-one-ingredient-out, the one already used by
-``docs/recommendation-model.md``: the hidden product is never part of the query, so the
-numbers describe how well a scorer recovers it from the remaining ingredients.
+The protocol remains leave-one-ingredient-out, the same protocol as the production
+evaluator: the hidden product is never part of the query, so the numbers describe how
+well a scorer recovers it from the remaining ingredients.
 """
 
 from __future__ import annotations

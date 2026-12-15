@@ -1,5 +1,5 @@
 -- 0001: rework of the three table schema (users, recipes, fridge_items) into the
--- eight table schema declared in docs/db_scheme.png (see docs/db_plan).
+-- schema for the project.
 --
 -- The rework happened while the database was still empty (the product is not
 -- released yet), therefore the legacy tables are dropped instead of being

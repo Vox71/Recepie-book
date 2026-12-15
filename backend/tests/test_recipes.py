@@ -1,6 +1,6 @@
 """Recipes: ``/recipes`` (list, create) and ``/recipes/{id}`` (read, update, delete).
 
-The database columns are ``recipe_name`` and ``instruction`` (docs/db_scheme.png)
+The database columns are ``recipe_name`` and ``instruction``
 while the API keeps the names of openapi.yaml (``name``/``instructions``); the
 serializers translate between the two.
 """
@@ -79,7 +79,7 @@ def test_list_recipes_returns_every_recipe(db_client):
     assert {recipe["name"] for recipe in recipes} == {RECIPE["name"], SOUP["name"]}
     for recipe in recipes:
         assert isinstance(recipe["id"], int)
-        # cuisine_type was removed from docs/db_scheme.png and from openapi.yaml.
+        # cuisine_type was removed from the database schema and from openapi.yaml.
         assert "cuisine_type" not in recipe
 
 
