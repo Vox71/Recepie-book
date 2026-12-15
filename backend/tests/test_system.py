@@ -111,6 +111,8 @@ def test_legacy_multi_user_routes_are_disabled_by_default():
     assert client.get("/fridge_items").status_code == 404
     assert client.delete("/delete_expired_products").status_code == 404
     assert client.post("/user_preferences", json={"user_id": 1}).status_code == 404
+    assert client.put("/recipes/1", json={"name": "x"}).status_code == 404
+    assert client.delete("/recipes/1").status_code == 404
     assert (
         client.post(
             "/recipes",
@@ -123,6 +125,27 @@ def test_legacy_multi_user_routes_are_disabled_by_default():
         ).status_code
         == 404
     )
+
+
+def test_request_body_size_limit_returns_json_413():
+    app = create_app(
+        Settings(
+            {
+                "JWT_SECRET": "test-jwt-secret-not-for-production-use",
+                "AUTO_INIT_SCHEMA": "false",
+                "MAX_CONTENT_LENGTH": "10",
+            }
+        )
+    )
+    client = app.test_client()
+
+    response = client.post(
+        "/register",
+        json={"username": "x", "email": "x@example.com", "password": "sup3r-secret-password"},
+    )
+
+    assert response.status_code == 413
+    assert "error" in response.get_json()
 
 
 def test_rate_limit_does_not_trust_forwarded_for_by_default(db_app_factory):

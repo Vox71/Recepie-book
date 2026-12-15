@@ -1,5 +1,6 @@
 import { ArrowUpRight, Timer } from 'lucide-react';
 
+import { stepWord } from './plural';
 import type { RecipeStepView } from './types';
 import styles from './StepsList.module.css';
 
@@ -9,16 +10,6 @@ interface StepsListProps {
   sourceLabel: string;
   /** Starts a timer for the step; omitted when timers are not available. */
   onStartTimer?: (stepNumber: number) => void;
-}
-
-function stepsLabel(count: number): string {
-  if (count === 1) {
-    return '1 шаг';
-  }
-  if (count < 5) {
-    return `${count} шага`;
-  }
-  return `${count} шагов`;
 }
 
 /**
@@ -34,7 +25,7 @@ export default function StepsList({ steps, sourceUrl, sourceLabel, onStartTimer 
         <h2 id="steps-heading" className={styles.title}>
           Готовим шаг за шагом
         </h2>
-        <span className={styles.count}>{stepsLabel(steps.length)}</span>
+        <span className={styles.count}>{`${steps.length} ${stepWord(steps.length)}`}</span>
       </header>
 
       {steps.length === 0 ? (

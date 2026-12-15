@@ -152,7 +152,8 @@ npm run dev                   # http://localhost:3000
 | `SMART_RECOMMENDATIONS_ENABLED` | включить TF-IDF + KNN вместо базового ранжирования |
 | `SMART_RECOMMENDATIONS_ARTIFACT` | путь к артефакту модели |
 | `VKUSVILL_MCP_*` | адрес, таймаут и флаг интеграции |
-| `RATE_LIMIT_*` | лимит запросов на login/register и легаси-маршруты |
+| `RATE_LIMIT_*` | лимит запросов на login/register, каталог, рекомендации, корзину и легаси-маршруты |
+| `MAX_CONTENT_LENGTH` | максимальный размер тела запроса в байтах; по умолчанию 1 МиБ |
 | `LEGACY_API_ENABLED` | включает старые многопользовательские маршруты; по умолчанию `false` |
 | `TRUST_PROXY_HEADERS` | доверять `X-Forwarded-For`; только за своим reverse proxy |
 
@@ -208,17 +209,17 @@ npm run typecheck && npm run lint && npm run format:check && npm run build
 
 Текущее состояние:
 
-- backend: **284 теста**, покрытие **89,8 %** строк;
-- frontend: **124 теста**, покрытие **90,5 %** строк и **80,42 %** ветвей;
+- backend: **285 тестов**, покрытие **89,8 %** строк;
+- frontend: **124 теста**, покрытие **90,7 %** строк и **80,79 %** ветвей;
 - CI: `backend-tests.yml`, `backend-smart-recommendations-ci.yml`, `frontend-ci.yml`,
   `docker-image.yml`.
 
 ## Ограничения MVP
 
 - старые многопользовательские маршруты (`/fridge_items`, `/delete_expired_products`,
-  `/user_preferences`, `POST /recipes`) выключены по умолчанию: они работали без токена и
-  давали доступ к чужим данным. Включаются только через `LEGACY_API_ENABLED=true` для
-  старых клиентов;
+  `/user_preferences`, `POST/PUT/DELETE /recipes`) выключены по умолчанию: они работали без
+  токена и давали доступ к чужим данным. Включаются только через `LEGACY_API_ENABLED=true`
+  для старых клиентов;
 - лимитер запросов и кэш ВкусВилла живут в памяти процесса и не общие для нескольких воркеров;
 - у ВкусВилла нет OAuth: недоступны персональные скидки и наличие по адресу, не больше
   10 ингредиентов за клик, количество упаковок — оценка;
